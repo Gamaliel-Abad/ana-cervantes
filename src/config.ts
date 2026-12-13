@@ -10,7 +10,7 @@ export const siteConfig = {
   since: '2020',
   // Dominio demo .com.mx, coherente con Web Elemental.
   // TODO cliente: reemplazar por el dominio real antes de publicar.
-  domain: 'https://anacervantes.com.mx',
+  domain: 'https://ana-cervantes.abadsolus.com',
   whatsapp: {
     // TODO cliente: reemplazar por el WhatsApp real (52 + 10 dígitos).
     // Placeholder de ceros: no es un número real ni debe publicarse así.

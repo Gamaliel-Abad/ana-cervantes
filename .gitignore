@@ -8,6 +8,9 @@ dist/
 *.log
 *.tmp
 
+# Cloudflare
+.wrangler/
+
 # Material de trabajo
 Imagenes/
 revision/

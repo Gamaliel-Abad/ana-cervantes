@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://anacervantes.com.mx',
+  site: 'https://ana-cervantes.abadsolus.com',
   compressHTML: true,
   devToolbar: {
     enabled: false,
