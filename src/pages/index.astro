@@ -1,0 +1,1059 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image, Picture } from 'astro:assets';
+import { siteConfig, whatsappHref } from '../config';
+
+const ideas = [
+  { text: 'Escucha antes de recetar', className: 'idea-1' },
+  { text: 'Explica cada paso', className: 'idea-2' },
+  { text: 'Seguimiento real', className: 'idea-3' },
+  { text: 'Medicina con criterio', className: 'idea-4' },
+];
+
+const titleWords = siteConfig.tagline.split(' ');
+---
+
+<Base>
+  <div class="landing">
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#portada" aria-label={`${siteConfig.name}, ir a la portada`}>
+          <Image
+            src={siteConfig.logo.light}
+            alt={`${siteConfig.name}, medicina veterinaria`}
+            width={240}
+            height={170}
+          />
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#portada">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <a class="header-wa" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          WhatsApp
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section id="portada" class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">
+              {titleWords.map((word, index) => (
+                <>
+                  <span class="word" style={`--word:${index}`}>{word}</span>
+                  {index < titleWords.length - 1 ? ' ' : null}
+                </>
+              ))}
+            </h1>
+            <p class="hero-lede hero-fade hero-fade-1">
+              Medicina veterinaria con criterio clínico y trato cercano para perros y gatos.
+              Consulta, prevención y seguimiento con la Dra. Ana Cervantes.
+            </p>
+            <div class="hero-actions hero-fade hero-fade-2">
+              <a class="btn btn-cream" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                Agendar por WhatsApp
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                  <path d="M3 12 12 3M5 3h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="text-link" href="#servicios">Ver servicios</a>
+            </div>
+            <p class="hero-credentials hero-fade hero-fade-3">
+              Dra. Ana Cervantes · {siteConfig.role} · Consulta con cita desde
+              <time datetime={siteConfig.since}>{siteConfig.since}</time>
+            </p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-cutout-wrap">
+              <Picture
+                class="hero-cutout"
+                src={siteConfig.images.hero}
+                alt="Dra. Ana Cervantes, médica veterinaria, con bata blanca y estetoscopio."
+                formats={['avif']}
+                fallbackFormat="webp"
+                widths={[420, 560, 700, 820]}
+                sizes="(max-width: 980px) 340px, 378px"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="hero-ideas" aria-label="Cómo trabaja la Dra. Ana Cervantes">
+              {ideas.map((idea) => (
+                <span class={`idea ${idea.className}`}>{idea.text}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios" class="offer" aria-labelledby="offer-title">
+        <div class="shell">
+          <div class="offer-head" data-reveal>
+            <h2 id="offer-title">{siteConfig.servicesTitle}</h2>
+            <p>{siteConfig.servicesIntro}</p>
+          </div>
+
+          <div class="offer-grid">
+            <div class="services" data-reveal style="--reveal-delay: 80ms">
+              <h3 class="block-title">Servicios</h3>
+              {siteConfig.services.map((service) => (
+                <article class="service-row">
+                  <h4>{service.title}</h4>
+                  <p>{service.description}</p>
+                </article>
+              ))}
+              <a class="text-link offer-link" href="#contacto">
+                Escríbenos para orientarte
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <p class="offer-note">{siteConfig.productsNote}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="contact" aria-labelledby="contact-title">
+        <div class="shell contact-grid">
+          <figure class="contact-portrait" data-reveal>
+            <Picture
+              class="reveal-media"
+              src={siteConfig.images.service}
+              alt="La Dra. Ana Cervantes ausculta a un perro golden retriever en la mesa de exploración."
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[480, 640, 720, 960]}
+              sizes="(max-width: 980px) 460px, 480px"
+              loading="lazy"
+            />
+            <figcaption>Dra. Ana Cervantes · Consulta con cita</figcaption>
+            <p class="contact-principle">Escuchar, explicar y acompañar.</p>
+          </figure>
+
+          <div class="contact-copy" data-reveal style="--reveal-delay: 100ms">
+            <h2 id="contact-title">Hablemos de tu mascota.</h2>
+            <p class="contact-lede">
+              Ana cree que la mejor medicina empieza por escuchar. Le gusta explicar con palabras
+              sencillas, resolver dudas y acompañar a las familias en cada etapa. Si tienes dudas
+              sobre la salud de tu mascota, escríbele por WhatsApp: te orienta y, si hace falta,
+              coordinan una cita.
+            </p>
+
+            <a class="contact-wa" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              <span>Escríbenos por WhatsApp</span>
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M5 23 23 5M9 5h14v14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <div class="contact-bottom">
+              <dl class="contact-facts">
+                {siteConfig.aboutFacts.map((fact) => (
+                  <div>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <Image
+          src={siteConfig.logo.light}
+          alt={`${siteConfig.name}, medicina veterinaria`}
+          width={176}
+          height={125}
+          loading="lazy"
+        />
+        <p>© <time datetime="2026">2026</time> {siteConfig.name} · Medicina veterinaria</p>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const items = document.querySelectorAll('[data-reveal]');
+      if (!items.length) return;
+
+      const revealAll = () => items.forEach((item) => item.classList.add('is-revealed'));
+
+      try {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealAll();
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+
+        items.forEach((item) => observer.observe(item));
+      } catch {
+        revealAll();
+      }
+    })();
+  </script>
+</Base>
+
+<style>
+  .landing {
+    --navy: #081f38;
+    --navy-deep: #051628;
+    --blue: #0e3557;
+    --cream: #f5f0e6;
+    --cream-muted: #c8d3dd;
+    --ink: #111820;
+    --muted: #5e6670;
+    --line: #ddd5c7;
+    --max: 1240px;
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .landing :global(:focus-visible) {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+
+  .site-header {
+    border-bottom: 1px solid rgb(245 240 230 / 16%);
+  }
+
+  @media (min-width: 981px) {
+    :global(html) {
+      scroll-padding-top: 0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+    }
+
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 88px;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex: none;
+    line-height: 0;
+  }
+
+  .brand :global(img) {
+    width: clamp(104px, 9vw, 120px);
+    height: auto;
+  }
+
+  .nav {
+    display: flex;
+    gap: clamp(22px, 3vw, 36px);
+    margin-left: auto;
+    margin-right: 16px;
+    color: var(--cream-muted);
+    font-size: 14px;
+  }
+
+  .nav a {
+    position: relative;
+    padding: 8px 0;
+    text-decoration: none;
+  }
+
+  .nav a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .nav a:active {
+    opacity: 0.7;
+  }
+
+  .header-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 2px;
+    background: var(--cream);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      background-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 73% 44%, rgb(24 74 113 / 72%) 0, rgb(8 31 56 / 0%) 44%),
+      var(--navy);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+    min-height: 690px;
+    padding: 42px 0 54px;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+    font-size: clamp(3rem, 5.1vw, 4.9rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  :global(.js) .word {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: word-in 620ms var(--ease-out) forwards;
+    animation-delay: calc(80ms + var(--word) * 55ms);
+  }
+
+  .hero-lede {
+    max-width: 43ch;
+    margin-top: 26px;
+    color: var(--cream-muted);
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.62;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      background-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .btn-cream {
+    background: var(--cream);
+    color: var(--navy);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .btn:active,
+  .header-wa:active,
+  .text-link:active {
+    transform: scale(0.97);
+  }
+
+  .btn svg,
+  .header-wa svg,
+  .text-link svg,
+  .contact-wa svg {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .hero-credentials {
+    margin-top: clamp(34px, 4vw, 48px);
+    padding-top: 16px;
+    border-top: 1px solid rgb(245 240 230 / 24%);
+    color: var(--cream-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  :global(.js) .hero-fade {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: hero-rise 680ms var(--ease-out) both;
+  }
+
+  :global(.js) .hero-fade-1 {
+    animation-delay: 250ms;
+  }
+
+  :global(.js) .hero-fade-2 {
+    animation-delay: 330ms;
+  }
+
+  :global(.js) .hero-fade-3 {
+    animation-delay: 410ms;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 610px;
+  }
+
+  .hero-orbit {
+    position: absolute;
+    top: 54px;
+    left: 50%;
+    width: min(520px, 94%);
+    aspect-ratio: 1;
+    border: 1px solid rgb(245 240 230 / 18%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: min(430px, 78%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(75 139 184 / 24%) 0, rgb(8 31 56 / 0%) 68%);
+    transform: translateX(-50%);
+    animation: glow-breathe 14s ease-in-out infinite;
+  }
+
+  .hero-orbit {
+    animation: orbit-breathe 18s ease-in-out infinite;
+  }
+
+  .hero-cutout-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-cutout-wrap :global(picture),
+  .contact-portrait :global(picture) {
+    display: contents;
+  }
+
+  :global(.js) .hero-cutout-wrap {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    animation: cutout-in 950ms var(--ease-out) 160ms both;
+  }
+
+  .hero-cutout {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: 590px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 34px rgb(3 12 24 / 38%));
+    animation: cutout-float 9s ease-in-out infinite alternate;
+  }
+
+  .hero-ideas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  :global(.js) .hero-ideas {
+    opacity: 0;
+    animation: hero-fade-in 760ms var(--ease-out) 620ms both;
+  }
+
+  .idea {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgb(245 240 230 / 26%);
+    border-radius: 999px;
+    background: rgb(8 31 56 / 72%);
+    color: var(--cream);
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+    backdrop-filter: blur(2px);
+  }
+
+  .idea::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #8fc1df;
+  }
+
+  .idea-1 {
+    top: 18%;
+    left: 0;
+  }
+
+  .idea-2 {
+    top: 31%;
+    right: 0;
+  }
+
+  .idea-3 {
+    top: 57%;
+    left: 1%;
+  }
+
+  .idea-4 {
+    top: 70%;
+    right: 1%;
+  }
+
+  @media (min-width: 981px) {
+    .idea {
+      animation: idea-drift 8s ease-in-out infinite alternate;
+    }
+
+    .idea-2 {
+      animation-delay: -2s;
+    }
+
+    .idea-3 {
+      animation-delay: -4s;
+    }
+
+    .idea-4 {
+      animation-delay: -6s;
+    }
+  }
+
+  @keyframes word-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes cutout-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes cutout-float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes glow-breathe {
+    0%,
+    100% {
+      opacity: 0.75;
+      transform: translateX(-50%) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.06);
+    }
+  }
+
+  @keyframes orbit-breathe {
+    0%,
+    100% {
+      opacity: 0.65;
+      transform: translateX(-50%) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.02);
+    }
+  }
+
+  @keyframes idea-drift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-5px);
+    }
+  }
+
+  :global(.js) [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  :global(.js) [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.js) [data-reveal] .reveal-media {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1000ms var(--ease-out);
+  }
+
+  :global(.js) [data-reveal].is-revealed .reveal-media {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .offer {
+    padding: clamp(72px, 9vw, 112px) 0;
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .offer :global(:focus-visible) {
+    outline-color: var(--navy);
+  }
+
+  .offer-head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 48px;
+    align-items: end;
+  }
+
+  .offer h2 {
+    max-width: 17ch;
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .offer-head > p {
+    max-width: 36ch;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .offer-grid {
+    margin-top: clamp(40px, 5vw, 60px);
+  }
+
+  .block-title {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-family: 'Inter Variable', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start;
+    padding: 22px 0 24px;
+    border-top: 1px solid #dce3e8;
+  }
+
+  .service-row:last-of-type {
+    border-bottom: 1px solid #dce3e8;
+  }
+
+  .service-row h4 {
+    margin: 0;
+    color: var(--ink);
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .service-row p {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .offer-link {
+    margin-top: 28px;
+  }
+
+  .offer-note {
+    max-width: 70ch;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #dce3e8;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .contact {
+    padding: clamp(72px, 9vw, 112px) 0 0;
+    background: var(--navy);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .contact-portrait {
+    margin: 0;
+  }
+
+  .contact-portrait :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 14%;
+  }
+
+  .contact-portrait figcaption {
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid rgb(245 240 230 / 26%);
+    color: var(--cream-muted);
+    font-size: 12px;
+  }
+
+  .contact-principle {
+    margin-top: 22px;
+    color: var(--cream);
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .contact h2 {
+    max-width: 11ch;
+    font-size: clamp(2.9rem, 5vw, 4.7rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  .contact-lede {
+    max-width: 46ch;
+    margin-top: 22px;
+    color: var(--cream-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .contact-wa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+    margin-top: clamp(30px, 4vw, 44px);
+    border-top: 1px solid rgb(245 240 230 / 30%);
+    border-bottom: 1px solid rgb(245 240 230 / 30%);
+    color: var(--cream);
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      border-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .contact-wa:active {
+    transform: scale(0.995);
+  }
+
+  .contact-bottom {
+    margin-top: 30px;
+  }
+
+  .contact-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+  }
+
+  .contact-facts div {
+    padding-top: 12px;
+    border-top: 1px solid rgb(245 240 230 / 18%);
+  }
+
+  .contact-facts dt {
+    color: var(--cream-muted);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .contact-facts dd {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .contact-facts address {
+    font-style: normal;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-cream:hover,
+    .header-wa:hover {
+      background: #ffffff;
+    }
+
+    .btn:hover svg,
+    .header-wa:hover svg,
+    .text-link:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .contact-wa:hover {
+      border-color: var(--cream);
+    }
+
+    .contact-wa:hover svg {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  .site-footer {
+    padding: 20px 0 28px;
+    border-top: 1px solid rgb(245 240 230 / 18%);
+    background: var(--navy);
+    color: var(--cream-muted);
+    font-size: 12px;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-inner :global(img) {
+    width: 92px;
+    height: auto;
+  }
+
+  @media (max-width: 980px) {
+    .nav {
+      display: none;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding: 44px 0 40px;
+    }
+
+    .hero h1 {
+      max-width: none;
+    }
+
+    .hero-visual {
+      min-height: 540px;
+      align-items: center;
+    }
+
+    .hero-cutout {
+      height: 520px;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-portrait {
+      max-width: 460px;
+    }
+
+    .offer-head {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .contact-facts {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand :global(img) {
+      width: 96px;
+    }
+
+    .header-wa {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .hero-grid {
+      padding-top: 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 12vw, 3.5rem);
+    }
+
+    .hero-visual {
+      min-height: 0;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .hero-orbit,
+    .hero-glow {
+      display: none;
+    }
+
+    .hero-cutout {
+      height: 440px;
+    }
+
+    .hero-ideas {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      pointer-events: auto;
+    }
+
+    .idea {
+      position: static;
+      font-size: 10px;
+      background: rgb(245 240 230 / 8%);
+    }
+
+    .offer {
+      padding: 64px 0;
+    }
+
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .contact {
+      padding-top: 64px;
+    }
+
+    .contact h2 {
+      max-width: none;
+    }
+
+    .contact-wa {
+      font-size: 1.45rem;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  }
+</style>
